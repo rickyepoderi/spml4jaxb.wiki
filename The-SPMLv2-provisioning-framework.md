@@ -68,7 +68,7 @@ A SPMLv2 server can choose what profile wants to use.
 
 Another concept important in SPMLv2 is the target. A SPMLv2 server manages one or more targets, and each target represents a different repository (usually a SPMLv2 target has only one target but it can theoretically has several targets for different backends). Each target should use only one profile (XSD or DSML).
 
-The operation listTargets returns the list of targets that the server handles. Each target in the response specifies the profile used and the schema associated (in DSML the schema is the list of attributes for each object and in XSD is the XSD definition file itself). The idea is a customer should send a listTargets as the first operation in the communication and studying the response understands how to talk with every target in the server.
+The operation listTargets returns the list of targets that the server handles. Each target in the response specifies the profile used and the schema associated (in DSML the schema is the list of attributes for each object and in XSD is the XSD definition file itself). The idea is a customer should send a listTargets as the first operation in the communication. Studying the response the client can understand how to talk with every target in the server (although usually it is not done this way).
 
 The spml4jaxb tests use a simple JDBC backend that exposes two targets, which indeed is the same repository but using different profiles (the same JDBC backend is exposed using DSML and XSD resulting in two targets in the test server).
 
@@ -78,4 +78,4 @@ As you see the SPMLv2 just defines the operations and the format of the messages
 
 Although SPMLv2 is quite an old standard (the OASIS standard was defined in 2005), it is still only a draft and it is rarely used in commercial applications. Just some of them gives an SPMLv2 interface (SAP NetWeaver, Oracle Waveset are examples of real commercial implementations). Think also that there is a previous version called SPMLv1 which the spml4jaxb library does not cover.
 
-There is a previous Java implementation OpenSPML (https://java.net/projects/openspml/pages/Home) but it is quite old and abandoned. It covers SPMLv1 and v2 but just manages the DSML profile in the version 2 and it is not based on JAXB or any modern XML technologies (just old DOM). Thie spml4jaxb is a modest try to have a easier and more complete SPMLv2 implementation in Java.
+There is a previous Java implementation OpenSPML (https://java.net/projects/openspml/pages/Home) but it is quite old and abandoned. It covers SPMLv1 and v2 but just manages the DSML profile in the version 2 and it is not based on JAXB or any modern XML technologies (just old DOM). The spml4jaxb is a modest try to have an easier and more complete SPMLv2 implementation in Java.
