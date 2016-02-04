@@ -7,38 +7,38 @@ http://docs.oasis-open.org/provision/spml-2.0-cd-01/
 
 The list of capabilities (and the operations in each capability) are the following:
 
-* **core**:
-  listTargets
-  add
-  lookup
-  modify
-  delete
-* **async**:
-  cancel
-  status
-* **batch**:
-  batch
-* **bulk**:
-  bulkModify
-  bulkDelete
-* **password**:
-  setPassword
-  expirePassword
-  resetPassword
-  validatePassword
-* **reference**:
-* **search**:
-  search
-  iterate
-  closeIterator
-* **suspend**:
-  suspend
-  resume
-  active
-* **updates**:
-  updates
-  iterate
-  closeIterator
+* **core**: Any SPMLv2 complaint server should support the core capability which gives basic CRUD methods plus the discovery of the server. 
+  * listTargets: The listTargets operation enables a requestor to determine the set of targets that a provider makes available for provisioning, the set of capabilities that the provider supports and the data format (profile) to use for each target.
+  * add: The add operation enables a requestor to create a new object on a target and (optionally) to bind the object beneath a specified parent object (thus forming a hierarchy of containment).
+  * lookup: The lookup operation enables a requestor to obtain the XML that represents an object on a target.
+  * modify: The modify operation enables a requestor to change an object on a target.
+  * delete: The delete operation enables a requestor to remove an object from a target.
+* **async**: The async capability gives to the requestor the ability to send and manage other operations asynchronously.
+  * cancel: The cancel operation enables a requestor to stop the execution of an asynchronous operation.
+  * status: The status operation enables a requestor to determine whether an asynchronous operation has completed successfully or has failed or is still executing.
+* **batch**: The batch capability supports sending several other requests grouped in a big batch operation. Not all the operations defined in SPMLv2 can be batched.
+  * batch: Operation to group in a single request several other requests.
+* **bulk**: Capability to perform a modify or a delete operation to a lot of objects in the target. This capability is related to search because it uses the same idea to identify what objects are affected by the bulk operation.
+  * bulkModify: Operation to perform the same modification to a list of objects that matches a criteria.
+  * bulkDelete: Operation to perform the delete of a list of objects that matches a criteria.
+* **password**: Capability to manage passwords to certain object entities in the target (users).
+  * setPassword: The setPassword operation enables a requestor to specify a new password for an object.
+  * expirePassword: The expirePassword operation marks as invalid the current password for an object.
+  * resetPassword: The resetPassword operation enables a requestor to change (to an unspecified value) the password for an object and to obtain that newly generated password value.
+  * validatePassword: The validatePassword operation enables a requestor to determine whether a specified value would be valid as the password for a specified object.
+* **reference**: The Reference Capability defines no operation. Instead, the Reference Capability allows a provider to declare, as part of each target, which types of objects support references to which other types of objects.
+* **search**: The search and iterate operations together allow a requestor to obtain in a scalable manner the XML representation of every object that matches specified selection criteria. The search operation returns in its response a first set of matching objects. Each subsequent iterate operation returns more matching objects. The closeIterator operation allows a requestor to tell a provider that it does not intend to finish iterating a search result.
+  * search: The search operation obtains every object that matches a specified query.
+  * iterate: The iterate operation obtains the next set of objects from the result set that the provider selected for a search operation.
+  * closeIterator: The closeIterator operation tells the provider that the requestor has no further need for the search result that a specific iterator represents.
+* **suspend**: The suspend capability lets a requestor to enable or disable an object in the target.
+  * suspend: The suspend operation enables a requestor to disable an object.
+  * resume: The resume operation enables a requestor to re-enable an object that has been suspended.
+  * active: The active operation enables a requestor to determine whether a specified object has been suspended.
+* **updates**: Capability that allows a requestor to obtain in a scalable manner every recorded update (i.e., modification to an object) that matches specified selection criteria. The updates operation returns in its response a first set of matching updates. Each subsequent iterate operation returns more matching updates. The closeIterator operation allows a requestor to tell a provider that it does not intend to finish iterating a result set and that the provider may therefore release the associated resources).
+  * updates: The updates operation obtains records of changes to objects.  A requestor may select change records based on changed-related criteria and (may also select change records) based on the set of objects.
+  * iterate: The iterate operation obtains the next set of objects from the result set that the provider selected for a updates operation.
+  * closeIterator: The closeIterator operation tells the provider that the requestor has no further need for the updates result set that a specific iterator represents.
 
 The SPMLv2 let you to implement custom capabilities just adding the corresponding request / response for each extended operation. You need to define the new request and response messages using XSD and expose the capability in the listTargets operation. All the capabilities and operations defined in the standard comes with the corresponding XSD for each request and response.
 
