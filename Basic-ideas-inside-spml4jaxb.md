@@ -44,23 +44,21 @@ Sometimes the SPMLv2 request or response has very complicated properties to assi
         )
         .send(client)
 
-You can see that the __FilterBuilder__ class has special methods to create filters (in the DSML profile - LDAP like profile) which can be recursively joined. The builder creates a filter similar to:
+You can see that the __FilterBuilder__ class has special methods to create filters (in the DSML profile - LDAP like profile) which can be recursively joined. The previous builder example, using a LDAP query syntax, creates a filter similar to the following one:
 
     (|(&(role=User)(description>=description1)(uid<=ricky1)(uid=*ricky*)(uid=*ky1)(uid=ricky*)(role=*))(description=description1) 
 
-using a LDAP query syntax.
-
 ##Accessors
 
-The accessors play the opposite function, they return properties or make comparisons to easy access the request or response objects. For that reason they do not return themselves (like builders) but the property we want to check. For example and accessor for the previous AddRequestType has access methods like:
+The accessors play the opposite function, they return properties or make comparisons to easy access the request or response objects. For that reason they do not return themselves (like builders) but the property we want to check. For example an accessor for the previous __AddRequestType__ has access methods like:
 
-* addRequestAccessor.getTargetId(): returns the String that represents the target ID associated
-* addRequestAccessor.getXsdObject(Class<T> clazz): returns the XSD object (JAXB class) that the client sent (again the JAXB class that represents the object should be previously associated to the server and client).
+* getTargetId(): returns the String that represents the target ID associated
+* getXsdObject(Class<T> clazz): returns the XSD object (JAXB class) that the client sent (again the JAXB class that represents the object should be previously associated to the server and client).
 * isSynchronous(): This is a general method (defined in the BaseAccessorResponse) that returns if the request was defined synch or asynch.
-* isReturnEverything(): This is also a general method that returns if the operation wants to return all the data associated with response objects.
+* isReturnEverything(): This is also a general method that returns if the operation wants to return all the data associated with the response objects.
 * ...
 
-In general the idea is clear, the accessors implements easy access to requests and responses. Besides the base accessor implementation (for requests or responses) has another special set of methods to convert a generic accessor to a specific accessor. Those methods are the asXXX methods. The request builders have two different send methods: sendGeneric, which returns the generic accessor, and the send method, which return the proper accessor and should overrided by any accessor. Nevertheless in some occasions you need to manually convert the accessor, for example to retrive the status of an asynch request (status operation):
+In general the idea is clear, the accessors implements easy access to requests and responses. Besides the base accessor implementation (for requests or responses) has another special set of methods to convert a generic accessor to a specific accessor. Those methods are the asXXX methods. The request builders have two different send methods: __sendGeneric__, which returns the generic accessor, and the __send__ method, which returns the proper accessor and should be overrided by any real accessor. Nevertheless in some occasions you need to manually convert the accessor, for example to retrive the status of an asynch request (status operation):
 
     // request an add asynch
     AddResponseAccessor ara = RequestBuilder.builderForAdd()
@@ -92,7 +90,7 @@ As you can see the __getNestedResponse__ can return any response, the __asAdd__ 
 
 Obviously the builder and the accessor for a specific response or request are related (indeed they are only the two sides of the same coin), and the library gives ways to transform one into the other. Besides SPMLv2 also relates a request with the corresponding response (every request has a corresponding response). So the spml4jaxb library permits the following transformations:
 
-IMAGE
+![accessor and builders relationship](https://raw.githubusercontent.com/rickyepoderi/spml4jaxb/master/src/test/resources/accessors-builders.png)
 
 The methods __asAccessor__ and __toBuilder__ let us change the view of the request / response (the same underlying object is presented as a builder to be written or as an accessor to be read). The method __responseBuilder__ from a request accessor gives the specific builder to the response counterpart but empty (it is quite useful having this method for server implementations). 
 
@@ -116,7 +114,7 @@ As it is explained in the SPMLv2 introduction, the standard does not cover the c
 * **SpmlExecutor**: Interface to execute a __RequestAccessor__ and return a __ResponseBuilder__ ready to be written into a responder. A server implementation will give several executors for all the SPML operations it supports.
 * **SpmlMapperExecutorFactory**: Interface to create a map of executors, the map is keyed by the request type (the object received as a request accessor) and the value is the executor for that type of requests. This map is used by the server to execute the executor for a specific request received.
 
-In the client parts four more classes are commented:
+In the client part four more classes are commented:
 
 * **SpmlClient**: An abstract class that implements __SpmlRequestor__ and __Closeable__ and knows the default JAXB factories (the factories for classes generated by xjc over OASIS XSD standard files).
 * **SOAPClient**: The client is a fully functional SOAP client that extends the previous class. No security is managed.
