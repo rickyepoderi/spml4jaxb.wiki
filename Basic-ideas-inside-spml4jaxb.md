@@ -74,8 +74,8 @@ In general the idea is clear, the accessors implements easy access to requests a
     while (!executed) {
         sra = RequestBuilder.builderForStatus()
             .requestId()
-            .asyncRequestId(requestId)
-            .returnResults(returnResults)
+            .asyncRequestId(ara.getRequestId())
+            .returnResults()
             .send(client);
         executed = !sra.getNestedResponse().isPending();
     }
